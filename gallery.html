@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery | カメラの勉強部屋</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#ffd400;
+  --slate:#708090;
+  --ink:#2c3640;
+  --white:#ffffff;
+  --pale:#f3f5f7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--white);
+  color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  line-height:1.8;
+}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+
+/* header */
+header{background:var(--slate);border-bottom:6px solid var(--yellow)}
+.bar{
+  max-width:960px;margin:0 auto;padding:14px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.logo{
+  font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;
+  font-size:1.25rem;color:var(--white);text-decoration:none;letter-spacing:.04em;
+}
+nav ul{list-style:none;display:flex;gap:6px;flex-wrap:wrap}
+nav a{
+  display:block;padding:6px 14px;border-radius:999px;
+  color:var(--white);text-decoration:none;font-weight:700;font-size:.95rem;
+}
+nav a:hover{background:rgba(255,255,255,.18)}
+nav a[aria-current="page"]{background:var(--yellow);color:var(--ink)}
+
+main{max-width:960px;margin:0 auto;padding:0 20px 64px}
+
+/* page title */
+.page-title{padding:40px 0 8px}
+.page-title h1{
+  font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;
+  font-weight:400;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.3;
+}
+.page-title p{margin-top:6px;color:#4b5864}
+
+/* section heading */
+.sec-title{
+  font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;
+  font-weight:400;font-size:1.4rem;
+  margin:44px 0 18px;
+  display:flex;align-items:center;gap:12px;
+}
+.sec-title::after{content:"";flex:1;height:4px;background:var(--yellow)}
+
+/* grid of prints */
+.grid{
+  list-style:none;
+  display:grid;gap:20px;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+}
+.print{
+  background:var(--white);
+  border:2px solid var(--slate);
+  padding:10px 10px 12px;
+  height:100%;
+}
+.print:hover{border-color:var(--yellow);box-shadow:0 0 0 3px var(--yellow)}
+.shot{
+  position:relative;
+  background:var(--pale);
+  display:grid;place-items:center;
+  overflow:hidden;
+}
+.manga .shot{aspect-ratio:3/4}
+.illust .shot{aspect-ratio:1/1}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+/* 画像を入れるまでの仮表示 */
+.shot span{
+  font-size:.8rem;font-weight:700;color:var(--slate);
+}
+.shot::before,.shot::after{
+  content:"";position:absolute;width:22px;height:22px;
+  border:0 solid var(--slate);
+}
+.shot::before{top:8px;left:8px;border-width:3px 0 0 3px}
+.shot::after{bottom:8px;right:8px;border-width:0 3px 3px 0}
+.print figcaption{
+  margin-top:10px;font-size:.92rem;font-weight:700;
+  overflow-wrap:anywhere;
+}
+.print small{display:block;font-weight:400;font-size:.8rem;color:#5d6b78}
+
+footer{
+  background:var(--slate);color:var(--white);
+  text-align:center;padding:20px;font-size:.85rem;
+  border-top:6px solid var(--yellow);
+}
+
+@media (max-width:480px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html">カメラの勉強部屋</a>
+    <nav aria-label="メインメニュー">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-title">
+    <h1>Gallery</h1>
+    <p>描いた漫画やイラストを並べています。</p>
+  </div>
+
+  <!--
+    作品の入れ方：
+    <div class="shot"><span>作品を入れる</span></div> を
+    <div class="shot"><img src="images/ファイル名.png" alt="作品の説明"></div> に書き換えてください。
+    作品を増やすときは <li><figure class="print"> ... </figure></li> を1つコピーして貼り付けます。
+  -->
+
+  <section aria-labelledby="manga">
+    <h2 class="sec-title" id="manga">Manga</h2>
+    <ul class="grid manga">
+      <li>
+        <figure class="print">
+          <div class="shot"><span>作品を入れる</span></div>
+          <figcaption>漫画のタイトル</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="print">
+          <div class="shot"><span>作品を入れる</span></div>
+          <figcaption>漫画のタイトル</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="print">
+          <div class="shot"><span>作品を入れる</span></div>
+          <figcaption>漫画のタイトル</figcaption>
+        </figure>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="illust">
+    <h2 class="sec-title" id="illust">Illustration</h2>
+    <ul class="grid illust">
+      <li>
+        <figure class="print">
+          <div class="shot"><span>作品を入れる</span></div>
+          <figcaption>イラストのタイトル</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="print">
+          <div class="shot"><span>作品を入れる</span></div>
+          <figcaption>イラストのタイトル</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="print">
+          <div class="shot"><span>作品を入れる</span></div>
+          <figcaption>イラストのタイトル</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="print">
+          <div class="shot"><span>作品を入れる</span></div>
+          <figcaption>イラストのタイトル</figcaption>
+        </figure>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <small>&copy; カメラの勉強部屋</small>
+</footer>
+
+</body>
+</html>
